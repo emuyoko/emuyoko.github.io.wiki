@@ -37,6 +37,15 @@ public String convertWikiToHtml(String pageName, String wikiText) {
             "http://www.bliki.info/wiki/${title}",
             "wiktionaryTestModel");
   wikiModel.setUp();
+
+  wikiModel.addTemplateFunction("#tag:templateStyles", new AbstractTemplateFunction() {
+    @Override
+    public String parseFunction(List<String> parts, IWikiModel model, char[] src,
+        int beginIndex, int endIndex, boolean isSubst) throws IOException {
+      return ""; // ignore "TemplateStyles" module.
+    }
+  });
+
   wikiModel.setPageName(pageName);
   return wikiModel.render(new HTMLConverter(), wikiText);
 }
@@ -79,7 +88,8 @@ CirrusSearch dumps can be downloaded from https://dumps.wikimedia.org/other/cirr
 CirrusSearch dumps are an easy-to-use format, but it has some pitfalls.
 
 - The "title" section does not contain the namespace prefix.
-  For example, to find the "Template: link" page, search for "namespace": 10 and "title": "link".
+  For example, to find the "Template:link" page, search for "namespace": 10 and "title": "link".
+- The contents of the redirect pages are not included.
   Instead, those page names are listed in the "redirect" section of the destination page.
   For example, the "redirect" section of "Template:link" is `"redirect":[{"namespace":10,"title":"l"},{"namespace":10,"title":"L"}]` .
 - Therefore, you should remember to add those redirect pages to bliki-wikipedia-parser resources folder.

@@ -1,4 +1,5 @@
-※ GitHubの Wikiのかきかた勉強中。画像どうやって貼るの？
+※ GitHubの Wikiのかきかたを勉強中。
+画像どうやって貼るには、リポジトリにコミットするか ダミー issue をつくってアップロードするしかないらしい。めんどくさすぎる。
 
 # Introduction
 
@@ -17,16 +18,15 @@ How can I quickly convert the template to HTML? The easiest way is to use bliki-
 
 # How to get started
 
-"Mediawiki2HTML" and "ScribuntoLuaEngineIntegrationTest.java" are useful.
+["Mediawiki2HTML" page](https://github.com/axkr/info.bliki.wikipedia_parser/wiki/Mediawiki2HTML) and
+["ScribuntoLuaEngineIntegrationTest" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/extensions/scribunto/engine/lua/ScribuntoLuaEngineIntegrationTest.java) are useful.
 The following steps are just a practical example.
-
-(image)
 
 **First, get the Wiktionary dumps and extract the necessary data.**
 
 Extract the data of the word page of interest. It also extract all dependent templates and modules.
 
-I used CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" for details.
+I used CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" section for details.
 
 **Then, convert Wiki text to HTML using bliki-wikipedia-parser.**
 
@@ -42,15 +42,11 @@ public String convertWikiToHtml(String pageName, String wikiText) {
 }
 ```
 
-This is all the code of the HTML generator. "WikiTestModel" can be used as it is.
+This is all the code of the HTML generator.
+["WikiTestModel" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/wiki/filter/WikiTestModel.java) can be used as it is.
 
 Dependent templates and modules are placed in the resource directory.
-See the integration test for more information on placement layouts and filename conventions.
-
-- The content of "WikiTestModel":
-https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/wiki/filter/WikiTestModel.java
-- The layout of resource files when using "WikiTestModel":
-https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel
+See the integration test for more information on [placement layouts and filename conventions](https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel).
 
 **Finally, parse the HTML to create the data for the dictionary.**
 

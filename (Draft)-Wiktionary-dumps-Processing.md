@@ -1,5 +1,5 @@
 ※ GitHubの Wikiのかきかたを勉強中。
-画像どうやって貼るには、リポジトリにコミットするか ダミー issue をつくってアップロードするしかないらしい。めんどくさすぎる。
+画像を貼るには、リポジトリにコミットするか ダミー issue をつくってアップロードするしかないらしい。めんどくさすぎるので止めた。
 
 # Introduction
 
@@ -16,7 +16,7 @@ So many templates and modules have been created for each language and part of sp
 
 How can I quickly convert the template to HTML? The easiest way is to use bliki-wikipedia-parser.
 
-# How to get started
+# Getting started
 
 ["Mediawiki2HTML" page](https://github.com/axkr/info.bliki.wikipedia_parser/wiki/Mediawiki2HTML) and
 ["ScribuntoLuaEngineIntegrationTest" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/extensions/scribunto/engine/lua/ScribuntoLuaEngineIntegrationTest.java) are useful.
@@ -55,17 +55,18 @@ This is all the code of the HTML generator.
 ["WikiTestModel" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/wiki/filter/WikiTestModel.java) can be used as it is.
 
 Dependent templates and modules are placed in the resource directory.
-See the integration test for more information on [placement layouts and filename conventions](https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel).
+See [the resource directory of integration test]((https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel)
+for more information on placement layouts and filename conventions.
 
 **Finally, parse the HTML to create the data for the dictionary.**
 
 This is not a task of bliki-wikipedia-parser, my own task. It's still under construction.
 
-# What to do next
+# What's next?
 
 Now one or some word page has been analysed successfully. The remaining issues for further analysis are follows.
 
-- en-Wiktionary has over 6M pages, over 30k templates, over 50k modules, over 3k redirect pages.
+- en-Wiktionary has over 6M words, over 30K templates, over 50K modules.
 It is hard to store as a file per page.
 - Page names (including templates and modules) contain non-ASCII characters in various languages.
 It is inconvenient as a file name.
@@ -79,7 +80,7 @@ I recommend CirrusSearch dumps over (commonly used) multistream-bzip2 XML dumps.
 - The data of one word page fits on one line. The below shell command provides the complete data for the required page. 
 `zgrep 'title=\"(JSON-encoded page name)\"' enwiktionary-YYYYMMDD-cirrussearch-content.json.gz`
 - Similarly, templates and modules are stored in `enwikitionary-YYYYMMDD-cirrussearch-general.json.gz` .
-- Every line has the "template" section. It is the complete list of templates and modules that the page depends on.
+- Every line has the "template" section. It is the list of templates and modules that the page depends on.
 
 The official description of CirrusSearch dump format is https://meta.wikimedia.org/wiki/Data_dumps/Misc_dumps_format#Cirrus_search_index_dumps .
 

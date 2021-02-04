@@ -9,12 +9,13 @@ Moreover, even the dump data is provided.
 
 The page data in the dump is described in wiki text format.
 In addition, an inflection table is not described as a large wiki table, there is an only short template command.
-For example, a 19-by-3 table is represented by `{{ru-conj|impf|1a+p|чита́ть}}` .
+For example, `{{ru-conj|impf|1a+p|чита́ть}}` instead of a 19-by-3 table.
 
-Wiktionary uses a complex combination of Wiki templates and Lua modules to generate wiki text (including HTML fragments).
+Wiktionary uses a complex combination of wiki templates and Lua modules to generate wiki text (including HTML fragments).
 So many templates and modules have been created for each language and part of speech.
 
-How can I quickly convert the template to HTML? The easiest way is to use bliki-wikipedia-parser.
+How do I expand a template command? How do I convert a wiki text to HTML?
+The easiest way is to use bliki-wikipedia-parser.
 
 # Getting started
 
@@ -26,7 +27,7 @@ The following steps are just a practical example.
 
 Extract the data of the word page of interest. It also extract all dependent templates and modules.
 
-I used CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" section for details.
+Now I use CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" section for details.
 
 **Then, convert Wiki text to HTML using bliki-wikipedia-parser.**
 
@@ -55,21 +56,21 @@ This is all the code of the HTML generator.
 ["WikiTestModel" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/wiki/filter/WikiTestModel.java) can be used as it is.
 
 Dependent templates and modules are placed in the resource directory.
-See [the resource directory of integration test]((https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel)
+See [the resource directory of integration test](https://github.com/axkr/info.bliki.wikipedia_parser/tree/master/bliki-core/src/test/resources/wiktionaryTestModel)
 for more information on placement layouts and filename conventions.
 
-**Finally, parse the HTML to create the data for the dictionary.**
+**Finally, parse the HTML and create my dictionary data.**
 
-This is not a task of bliki-wikipedia-parser, my own task. It's still under construction.
+This is not a task of bliki-wikipedia-parser, my own task.
 
 # What's next?
 
 Now one or some word page has been analysed successfully. The remaining issues for further analysis are follows.
 
-- en-Wiktionary has over 6M words, over 30K templates, over 50K modules.
-It is hard to store as a file per page.
+- en-Wiktionary has over 6M words, over 30k templates and over 50k modules.
+It is hard to store as a resource file per page.
 - Page names (including templates and modules) contain non-ASCII characters in various languages.
-It is inconvenient as a file name.
+It is inconvenient as a resource file name.
 - Wiktionary is not only in English edition. They seem to use different templates and modules than en-Wiktionary.
 The namespace localization is also needed.
 
@@ -86,7 +87,7 @@ The official description of CirrusSearch dump format is https://meta.wikimedia.o
 
 CirrusSearch dumps can be downloaded from https://dumps.wikimedia.org/other/cirrussearch/ .
 
-CirrusSearch dumps are an easy-to-use format, but it has some pitfalls.
+CirrusSearch dumps are an easy-to-use format, but there are some trivial notes.
 
 - The "title" section does not contain the namespace prefix.
   For example, to find the "Template:link" page, search for "namespace": 10 and "title": "link".

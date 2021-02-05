@@ -3,7 +3,7 @@
 
 # Introduction
 
-En-Wiktionary data looks attractive when I want to have dictionary data in my private database.
+En-Wiktionary looks attractive when I want to have a dictionary data in my private database.
 Because it has a large number of vocabulary and their inflection tables are well maintained.
 Moreover, even the dump data is provided.
 
@@ -14,7 +14,7 @@ For example, `{{ru-conj|impf|1a+p|чита́ть}}` instead of a 19-by-3 table.
 Wiktionary uses a complex combination of wiki templates and Lua modules to generate wiki text (including HTML fragments).
 So many templates and modules have been created for each language and part of speech.
 
-How do I expand a template command? How do I convert a wiki text to HTML?
+How do I expand such a template command? How do I convert a wiki text to HTML?
 The easiest way is to use bliki-wikipedia-parser.
 
 # Getting started
@@ -25,9 +25,9 @@ The following steps are just a practical example.
 
 **First, get the Wiktionary dumps and extract the necessary data.**
 
-Extract the data of the word page of interest. It also extract all dependent templates and modules.
+Extract the data of the word page of interest. It also extracts all dependent templates and modules.
 
-Now I use CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" section for details.
+I use CirrusSearch dumps. See "Appendix: How to use CirrusSearch dumps" section for details.
 
 **Then, convert Wiki text to HTML using bliki-wikipedia-parser.**
 
@@ -71,14 +71,14 @@ Now one or some word page has been analysed successfully. The remaining issues f
 It is hard to store as a resource file per page.
 - Page names (including templates and modules) contain non-ASCII characters in various languages.
 It is inconvenient as a resource file name.
-- Wiktionary is not only in English edition. They seem to use different templates and modules than en-Wiktionary.
-The namespace localization is also needed.
+- Wiktionary is not only English edition. They seem to use different templates and modules than en-Wiktionary.
+And those namespaces are localized.
 
 # Appendix: How to use CirrusSearch dumps
 
 I recommend CirrusSearch dumps over (commonly used) multistream-bzip2 XML dumps. Because of the following reasons:
 
-- The data of one word page fits on one line. The below shell command provides the complete data for the required page. 
+- One word page corresponds to one line. The below shell command provides the complete data for the required page. 
 `zgrep 'title=\"(JSON-encoded page name)\"' enwiktionary-YYYYMMDD-cirrussearch-content.json.gz`
 - Similarly, templates and modules are stored in `enwikitionary-YYYYMMDD-cirrussearch-general.json.gz` .
 - Every line has the "template" section. It is the list of templates and modules that the page depends on.

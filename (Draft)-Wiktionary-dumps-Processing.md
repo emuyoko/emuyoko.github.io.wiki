@@ -79,7 +79,7 @@ And those namespaces are localized.
 I recommend CirrusSearch dumps over (commonly used) multistream-bzip2 XML dumps. Because of the following reasons:
 
 - One word page corresponds to one line. The below shell command provides the complete data for the required page. 
-`zgrep 'title=\"(JSON-encoded page name)\"' enwiktionary-YYYYMMDD-cirrussearch-content.json.gz`
+`zgrep '"title":"(JSON-encoded page name)"' enwiktionary-YYYYMMDD-cirrussearch-content.json.gz`
 - Similarly, templates and modules are stored in `enwikitionary-YYYYMMDD-cirrussearch-general.json.gz` .
 - Every line has the "template" section. It is the list of templates and modules that the page depends on.
 

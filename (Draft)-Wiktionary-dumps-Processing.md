@@ -52,7 +52,7 @@ public String convertWikiToHtml(String pageName, String wikiText) {
 }
 ```
 
-This is all the code of the HTML generator.
+This is all the Java code of the HTML generator.
 ["WikiTestModel" test class](https://github.com/axkr/info.bliki.wikipedia_parser/blob/master/bliki-core/src/test/java/info/bliki/wiki/filter/WikiTestModel.java) can be used as it is.
 
 Dependent templates and modules are placed in the resource directory.
